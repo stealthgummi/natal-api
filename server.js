@@ -99,7 +99,12 @@ const server = http.createServer((req, res) => {
             utc_time: chartData.meta.utc_time
           },
           dossier: dossier,
-          aspects: aspects
+          aspects: aspects,
+          chart: {
+            house_system: chartData.meta.house_system,
+            angles: chartData.angles,
+            planets: chartData.planets
+          }
         }, null, 2));
       } catch (err) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
